@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0b8f3a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ID SAP" />
+  <title>Buscar ID SAP</title>
+  <style>
+    /* ============================================================
+       Busca ID SAP — CSS otimizado para mobile
+       ============================================================ */
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f4f6f8;
+      color: #1b1b1b;
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topo {
+      background: #0b8f3a;
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .topo h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    main {
+      padding: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* --- Barra de pesquisa --- */
+    .barra-pesquisa {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 56px;
+      z-index: 9;
+    }
+
+    #campoPesquisa {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 20px;
+      padding: 14px 10px;
+      background: transparent;
+      color: #1b1b1b;
+      min-width: 0;
+    }
+
+    .btn-icone {
+      min-width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 12px;
+      background: #eef2f5;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+    .btn-icone:active { transform: scale(0.95); background: #dde3e8; }
+
+    #btnVoz.ativo {
+      background: #ff4d4d;
+      color: #fff;
+      animation: pulso 1s infinite;
+    }
+    @keyframes pulso {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,77,77,0.5); }
+      50%     { box-shadow: 0 0 0 10px rgba(255,77,77,0); }
+    }
+
+    /* --- Histórico --- */
+    .historico {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 2px 2px;
+      scrollbar-width: none;
+    }
+    .historico::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      background: #e6ecef;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: #333;
+      cursor: pointer;
+    }
+    .chip:active { background: #d0d8dd; }
+
+    /* --- Status / seção --- */
+    .status {
+      text-align: center;
+      padding: 20px 10px;
+      color: #666;
+      font-size: 16px;
+    }
+    .titulo-secao {
+      font-size: 14px;
+      color: #666;
+      padding: 12px 4px 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    /* --- Cartões --- */
+    .lista {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card .nome {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #1b1b1b;
+    }
+    .card .marca {
+      font-size: 13px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .card .id {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0b8f3a;
+      letter-spacing: 1px;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+    }
+    .card .btn-copiar {
+      margin-top: 4px;
+      background: #0b8f3a;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+    .card .btn-copiar:active { background: #086d2c; }
+
+    .card.favorito { border-left: 4px solid #ffb703; }
+
+    /* --- Toast --- */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1b1b1b;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <h1>Buscar ID SAP</h1>
+  </header>
+
+  <main>
+    <div class="barra-pesquisa">
+      <input
+        id="campoPesquisa"
+        type="search"
+        inputmode="search"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="Digite parte do nome, marca ou ID..."
+        aria-label="Campo de pesquisa"
+      />
+      <button id="btnLimpar" class="btn-icone" aria-label="Limpar">✕</button>
+      <button id="btnVoz" class="btn-icone" aria-label="Pesquisar por voz">🎤</button>
+    </div>
+
+    <div id="historico" class="historico" aria-label="Últimas pesquisas"></div>
+
+    <div id="statusInfo" class="status">Carregando produtos...</div>
+
+    <div id="tituloSecao" class="titulo-secao"></div>
+    <ul id="listaResultados" class="lista"></ul>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       Busca ID SAP — Vanilla JS (arquivo único)
+       ============================================================ */
+
+    (() => {
+      "use strict";
+
+      // ---------- Dados embutidos (substituem produtos.json) ----------
+      const PRODUTOS_EMBUTIDOS = [
+        { "id": "10000701", "produto": "LUBRAX ALTA RODAGEM 25W50 - CX40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000384", "produto": "LUBRAX ALTA RODAGEM 25W50 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000700", "produto": "LUBRAX ALTA RODAGEM 25W50 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000725", "produto": "LUBRAX ALUMINUM FG 2 - BL 10 KG", "marca": "LUBRAX" },
+        { "id": "10000665", "produto": "LUBRAX ATF - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000006", "produto": "LUBRAX ATF DX6 - CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000764", "produto": "LUBRAX ATF HD - TB200L", "marca": "LUBRAX" },
+        { "id": "10000351", "produto": "LUBRAX ATF TA  - CXC40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000916", "produto": "LUBRAX ATF TA  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000915", "produto": "LUBRAX ATF TA - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000350", "produto": "LUBRAX ATF TA - CXC24 F1L", "marca": "LUBRAX" },
+        { "id": "10000917", "produto": "LUBRAX ATF TDX - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000352", "produto": "LUBRAX ATF TDX - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000353", "produto": "LUBRAX ATF TDX - CXC40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000918", "produto": "LUBRAX ATF TDX - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000640", "produto": "LUBRAX AUTOLITH 2  - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000641", "produto": "LUBRAX AUTOLITH 2 - BL 10 KG", "marca": "LUBRAX" },
+        { "id": "10000788", "produto": "LUBRAX AUTOLITH 2 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000787", "produto": "LUBRAX AUTOLITH 2 - CXC24L1K", "marca": "LUBRAX" },
+        { "id": "10000755", "produto": "LUBRAX AV 70 IN - TB 200 L N", "marca": "LUBRAX" },
+        { "id": "10000034", "produto": "LUBRAX AV 71 IN - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000696", "produto": "LUBRAX AVANTE 10W40 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000695", "produto": "LUBRAX AVANTE 10W40 - CX24x1L", "marca": "LUBRAX" },
+        { "id": "10000733", "produto": "LUBRAX AVANTE 10W40 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000697", "produto": "LUBRAX AVANTE 10W40 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000285", "produto": "LUBRAX BETUMEN 300 - BL 18 KG", "marca": "LUBRAX" },
+        { "id": "10000645", "produto": "LUBRAX BETUMEN 300 - TB 170K", "marca": "LUBRAX" },
+        { "id": "10000286", "produto": "LUBRAX BETUMEN 500 - BL 18 KG", "marca": "LUBRAX" },
+        { "id": "10000646", "produto": "LUBRAX BETUMEN 500 - TB 170K", "marca": "LUBRAX" },
+        { "id": "10000803", "produto": "LUBRAX BETUMEN FLD 250 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000804", "produto": "LUBRAX BETUMEN FLD 250 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000805", "produto": "LUBRAX BETUMEN FLD 500 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000806", "produto": "LUBRAX BETUMEN FLD 500 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000731", "produto": "LUBRAX CALCIUM ECO 2 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000794", "produto": "LUBRAX CALCIUM GR 0/1 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000792", "produto": "LUBRAX CALCIUM GR 2 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000793", "produto": "LUBRAX CALCIUM GR 2 - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000722", "produto": "LUBRAX CALCIUM ZN 1 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000644", "produto": "LUBRAX CHASSIS 2  - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000802", "produto": "LUBRAX CHASSIS 2 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000789", "produto": "LUBRAX CLAY 1 - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000790", "produto": "LUBRAX CLAY 2 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000791", "produto": "LUBRAX CLAY 2 - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000768", "produto": "LUBRAX CLAY ADS 2 (BR-531-EX) - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000358", "produto": "LUBRAX COMPSOR AC 100  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000639", "produto": "LUBRAX COMPSOR AC 100 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000924", "produto": "LUBRAX COMPSOR AC 150 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000635", "produto": "LUBRAX COMPSOR AC 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000636", "produto": "LUBRAX COMPSOR AC 220  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000922", "produto": "LUBRAX COMPSOR AC 32  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000921", "produto": "LUBRAX COMPSOR AC 32 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000637", "produto": "LUBRAX COMPSOR AC 46 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000638", "produto": "LUBRAX COMPSOR AC 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000923", "produto": "LUBRAX COMPSOR AC 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000357", "produto": "LUBRAX COMPSOR AC 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000395", "produto": "LUBRAX COMPSOR DE 100 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000507", "produto": "LUBRAX COMPSOR GAS 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000703", "produto": "LUBRAX COMPSOR GAS 180 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000688", "produto": "LUBRAX COMPSOR PAO 32 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000690", "produto": "LUBRAX COMPSOR PAO 32 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000702", "produto": "LUBRAX COMPSOR PAO 46 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000691", "produto": "LUBRAX COMPSOR PAO 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000711", "produto": "LUBRAX COMPSOR PAO 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000394", "produto": "LUBRAX COMPSOR PAO 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000692", "produto": "LUBRAX COMPSOR PG 46 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000699", "produto": "LUBRAX COMPSOR PG 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000664", "produto": "LUBRAX COMPSOR RF 100  - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000658", "produto": "LUBRAX  COMPSOR RF 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000659", "produto": "LUBRAX COMPSOR RF 32 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000660", "produto": "LUBRAX COMPSOR RF 32 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000661", "produto": "LUBRAX COMPSOR RF 46 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000662", "produto": "LUBRAX COMPSOR RF 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000663", "produto": "LUBRAX COMPSOR RF 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000517", "produto": "LUBRAX COMPSOR XP 46 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000518", "produto": "LUBRAX COMPSOR XP 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000275", "produto": "LUBRAX CVTF - CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000435", "produto": "LUBRAX ESSENCIAL 2T - CXC40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000880", "produto": "LUBRAX ESSENCIAL 2T - CXC80F1/5L", "marca": "LUBRAX" },
+        { "id": "10000881", "produto": "LUBRAX ESSENCIAL 2T - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000284", "produto": "LUBRAX ESSENCIAL 2T -CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000889", "produto": "LUBRAX ESSENCIAL 2T FC - CX.80F1/5L", "marca": "LUBRAX" },
+        { "id": "10000442", "produto": "LUBRAX ESSENCIAL 2T FC - CXC40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000217", "produto": "LUBRAX ESSENCIAL SL 20W50 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000218", "produto": "LUBRAX ESSENCIAL SL 20W50 - CXC40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000520", "produto": "LUBRAX ESSENCIAL SL 20W50 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000519", "produto": "LUBRAX ESSENCIAL SL 20W50 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000243", "produto": "LUBRAX EXTRA TURBO CH-4 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000245", "produto": "LUBRAX EXTRA TURBO CH-4 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000535", "produto": "LUBRAX EXTRA TURBO CH-4 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000538", "produto": "LUBRAX EXTRA TURBO CH-4 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000190", "produto": "LUBRAX EXTREMO HD - BB20L", "marca": "LUBRAX" },
+        { "id": "10000762", "produto": "LUBRAX FLUIDO RADIADORES HD2 CONC-TB200L", "marca": "LUBRAX" },
+        { "id": "10000338", "produto": "LUBRAX FLUIDO P/ FREIOS ESP - CX40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000894", "produto": "LUBRAX FLUIDO P/ FREIOS ESP - CX40F1/5L", "marca": "LUBRAX" },
+        { "id": "10000726", "produto": "LUBRAX FLUIDO P/ RADIADORES - CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000892", "produto": "LUBRAX FLUIDO P/ RADIADORES - CXC40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000893", "produto": "LUBRAX FLUIDO P/ RADIADORES - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000761", "produto": "LUBRAX FLUIDO P/ RADIADORES HD2-TB200L", "marca": "LUBRAX" },
+        { "id": "10000760", "produto": "LUBRAX FLUIDO P/ RADIADORES PC2-CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000879", "produto": "LUBRAX FLUIDO PARA FREIOS - CXC40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000878", "produto": "LUBRAX FLUIDO PARA FREIOS - CXC40F1/5L", "marca": "LUBRAX" },
+        { "id": "10000683", "produto": "LUBRAX GAS 40 LA - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000170", "produto": "LUBRAX GAS LDI 40 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000839", "produto": "LUBRAX GEAR 100 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000840", "produto": "LUBRAX GEAR 100 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000850", "produto": "LUBRAX GEAR 1000 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000851", "produto": "LUBRAX GEAR 1000 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000841", "produto": "LUBRAX GEAR 150 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000842", "produto": "LUBRAX GEAR 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000852", "produto": "LUBRAX GEAR 1500  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000843", "produto": "LUBRAX GEAR 220 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000668", "produto": "LUBRAX GEAR 220 - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000667", "produto": "LUBRAX GEAR 220 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000813", "produto": "LUBRAX GEAR 32 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000844", "produto": "LUBRAX GEAR 320 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000845", "produto": "LUBRAX GEAR 320 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000836", "produto": "LUBRAX GEAR 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000846", "produto": "LUBRAX GEAR 460 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000847", "produto": "LUBRAX GEAR 460 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000838", "produto": "LUBRAX GEAR 68  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000837", "produto": "LUBRAX GEAR 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000849", "produto": "LUBRAX GEAR 680 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000671", "produto": "LUBRAX GEAR 680 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000830", "produto": "LUBRAX GEAR MO 2200 AP - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000831", "produto": "LUBRAX GEAR MO 3200 AP - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000861", "produto": "LUBRAX GEAR MO 430 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000862", "produto": "LUBRAX GEAR MO 600 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000863", "produto": "LUBRAX GEAR MO 900 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000763", "produto": "LUBRAX GEAR MP 220 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000753", "produto": "LUBRAX GEAR MP 320 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000754", "produto": "LUBRAX GEAR MP 460 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000495", "produto": "LUBRAX GEAR PAO 100 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000732", "produto": "LUBRAX GEAR PAO 150 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000424", "produto": "LUBRAX GEAR PAO 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000397", "produto": "LUBRAX GEAR PAO 220 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000398", "produto": "LUBRAX GEAR PAO 220 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000716", "produto": "LUBRAX GEAR PAO 320 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000714", "produto": "LUBRAX GEAR PAO 320 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000715", "produto": "LUBRAX GEAR PAO 460 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000713", "produto": "LUBRAX GEAR PAO 460 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000492", "produto": "LUBRAX GEAR PAO 68 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000494", "produto": "LUBRAX GEAR PAO 68 - TB 200L", "marca": "LUBRAX" },
+        { "id": "10000497", "produto": "LUBRAX GEAR PG 220 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000204", "produto": "LUBRAX GEAR PG 220 - TB 200L", "marca": "LUBRAX" },
+        { "id": "10000498", "produto": "LUBRAX GEAR PG 320 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000499", "produto": "LUBRAX GEAR PG 320 - TB 200L", "marca": "LUBRAX" },
+        { "id": "10000930", "produto": "LUBRAX GL 5 140 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000053", "produto": "LUBRAX GL 5 140 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000931", "produto": "LUBRAX GL 5 140 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000897", "produto": "LUBRAX GL 5 250 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000888", "produto": "LUBRAX GL 5 80W90 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000334", "produto": "LUBRAX GL 5 80W90 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000335", "produto": "LUBRAX GL 5 80W90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000890", "produto": "LUBRAX GL 5 85W140 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000765", "produto": "LUBRAX GL 5 85W140 - CTR 1000L", "marca": "LUBRAX" },
+        { "id": "10000337", "produto": "LUBRAX GL 5 85W140 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000891", "produto": "LUBRAX GL 5 85W140 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000895", "produto": "LUBRAX GL 5 90 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000341", "produto": "LUBRAX GL 5 90 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000896", "produto": "LUBRAX GL 5 90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000399", "produto": "LUBRAX GL 5 LS 80W90 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000717", "produto": "LUBRAX GL 5 LS 80W90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000719", "produto": "LUBRAX GL 5 LS 85W140 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000720", "produto": "LUBRAX GL 5 LS 85W140 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000401", "produto": "LUBRAX GL 5 LS 90 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000718", "produto": "LUBRAX GL 5 LS 90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000276", "produto": "LUBRAX GOLD 75W-90 - CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000925", "produto": "LUBRAX GOLD 75W90 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000926", "produto": "LUBRAX GOLD 75W90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000438", "produto": "LUBRAX GOLD 80W90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000528", "produto": "LUBRAX GOLD ST 75W90 - BD 20 L", "marca": "LUBRAX" },
+        { "id": "10000529", "produto": "LUBRAX GOLD ST 75W90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000751", "produto": "LUBRAX GOLD XP 75W80 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000675", "produto": "LUBRAX GRANS CTM 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000774", "produto": "LUBRAX GRANS HR 10W - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000775", "produto": "LUBRAX GRANS HR 10W - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000739", "produto": "LUBRAX GRANS HV 100 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000756", "produto": "LUBRAX GRANS HV 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000149", "produto": "LUBRAX GRANS HV 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000231", "produto": "LUBRAX GRANS JD - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000933", "produto": "LUBRAX GRANS TAC 3 10W - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000920", "produto": "LUBRAX GRANS TAC 3 10W - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000919", "produto": "LUBRAX GRANS TAC 3 10W - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000934", "produto": "LUBRAX GRANS TAC 3 30 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000935", "produto": "LUBRAX GRANS TAC 3 30 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000928", "produto": "LUBRAX GRANS TAC 4 10W - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000927", "produto": "LUBRAX GRANS TAC 4 10W - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000508", "produto": "LUBRAX GRANS TAC 4 30 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000883", "produto": "LUBRAX GRANS TAC 4 30 - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000882", "produto": "LUBRAX GRANS TAC 4 30 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000887", "produto": "LUBRAX GRANS TAC 4 50 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000886", "produto": "LUBRAX GRANS TAC 4 50 - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000885", "produto": "LUBRAX GRANS TAC 4 50 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000682", "produto": "LUBRAX GRANS TAC 4 60 - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000379", "produto": "LUBRAX GRANS TAC 4 60 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000912", "produto": "LUBRAX GRANS THF 20W-30 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000426", "produto": "LUBRAX GRANS THF 20W-30 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000913", "produto": "LUBRAX GRANS THF 20W-30 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000287", "produto": "LUBRAX GRANS THF 10W-30 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000288", "produto": "LUBRAX GRANS THF 10W-30 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000390", "produto": "LUBRAX HI LITH EP 0 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000710", "produto": "LUBRAX HI LITH EP 0/1 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000281", "produto": "LUBRAX HYDRA 68 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000666", "produto": "LUBRAX HYDRA 68 - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000736", "produto": "LUBRAX HYDRA 68 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000835", "produto": "LUBRAX HYDRA 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000503", "produto": "LUBRAX HYDRA FRE 46 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000504", "produto": "LUBRAX HYDRA FRE 68 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000505", "produto": "LUBRAX HYDRA FRE 68 - TB 200L", "marca": "LUBRAX" },
+        { "id": "10000945", "produto": "LUBRAX HYDRA HV 100 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000936", "produto": "LUBRAX HYDRA HV 15 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000937", "produto": "LUBRAX HYDRA HV 15 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000939", "produto": "LUBRAX HYDRA HV 32  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000938", "produto": "LUBRAX HYDRA HV 32 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000940", "produto": "LUBRAX HYDRA HV 46 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000941", "produto": "LUBRAX HYDRA HV 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000943", "produto": "LUBRAX HYDRA HV 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000466", "produto": "LUBRAX HYDRA HV 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000545", "produto": "LUBRAX HYDRA NZ 46 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000546", "produto": "LUBRAX HYDRA NZ 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000547", "produto": "LUBRAX HYDRA NZ 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000249", "produto": "LUBRAX HYDRA NZ 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000194", "produto": "LUBRAX HYDRA PAO 32 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000493", "produto": "LUBRAX HYDRA PAO 32 - TB 200L", "marca": "LUBRAX" },
+        { "id": "10000490", "produto": "LUBRAX HYDRA PAO 46 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000500", "produto": "LUBRAX HYDRA PAO 46 - TB 200L", "marca": "LUBRAX" },
+        { "id": "10000501", "produto": "LUBRAX HYDRA PAO 68 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000820", "produto": "LUBRAX HYDRA XP 10 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000655", "produto": "LUBRAX HYDRA XP 100  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000654", "produto": "LUBRAX HYDRA XP 100 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000482", "produto": "LUBRAX HYDRA XP 15 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000821", "produto": "LUBRAX HYDRA XP 15 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000818", "produto": "LUBRAX HYDRA XP 150  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000817", "produto": "LUBRAX HYDRA XP 150 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000822", "produto": "LUBRAX HYDRA XP 22 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000819", "produto": "LUBRAX HYDRA XP 220 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000814", "produto": "LUBRAX HYDRA XP 32 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000649", "produto": "LUBRAX HYDRA XP 32 - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000648", "produto": "LUBRAX HYDRA XP 32 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000280", "produto": "LUBRAX HYDRA XP 320 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000361", "produto": "LUBRAX HYDRA XP 46 - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000815", "produto": "LUBRAX HYDRA XP 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000816", "produto": "LUBRAX HYDRA XP 5 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000651", "produto": "LUBRAX HYDRA XP 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000362", "produto": "LUBRAX HYDRA XP 68 - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000737", "produto": "LUBRAX HYDRA XP 68 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000652", "produto": "LUBRAX HYDRA XP 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000386", "produto": "LUBRAX LITH 00 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000707", "produto": "LUBRAX LITH 00 - TB 170 KG", "marca": "LUBRAX" },
+        { "id": "10000795", "produto": "LUBRAX LITH 2 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000642", "produto": "LUBRAX LITH 2  - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000799", "produto": "LUBRAX LITH 3 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000706", "produto": "LUBRAX LITH EP 00  - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000796", "produto": "LUBRAX LITH EP 1 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000797", "produto": "LUBRAX LITH EP 1 - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000643", "produto": "LUBRAX LITH EP 2  - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000798", "produto": "LUBRAX LITH EP 2 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000801", "produto": "LUBRAX LITH EP 2/3  - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000721", "produto": "LUBRAX LITH PM 1 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000359", "produto": "LUBRAX LITH SM 2   - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000800", "produto": "LUBRAX LITH SM 2 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000807", "produto": "LUBRAX LITHPLUS EP 2 - BL 20 K", "marca": "LUBRAX" },
+        { "id": "10000647", "produto": "LUBRAX LITHPLUS EP 2 - TB 170 K", "marca": "LUBRAX" },
+        { "id": "10000724", "produto": "LUBRAX LITHPLUS HV 2 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000159", "produto": "LUBRAX LITHPLUS PAO 1/2 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000752", "produto": "LUBRAX LITHPLUS PAO 2 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000414", "produto": "LUBRAX LITHPLUS SM 2 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000684", "produto": "LUBRAX LITHPLUS SM 2 - TB 170 KG", "marca": "LUBRAX" },
+        { "id": "10000712", "produto": "LUBRAX MIST 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000570", "produto": "LUBRAX MOTO 4T 10W30 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000571", "produto": "LUBRAX MOTO 4T 10W30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000019", "produto": "LUBRAX MOTO 4T 20W50 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000025", "produto": "LUBRAX MOTO 4T 20W50 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000021", "produto": "LUBRAX MOTO 4T PRO 10W30 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000572", "produto": "LUBRAX MOTO 4T PRO 10W30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000008", "produto": "LUBRAX MOTO 4T PRO 10W40 - CX12F1L", "marca": "LUBRAX" },
+        { "id": "10000009", "produto": "LUBRAX MOTO 4T SCOOTER 10W30 - CX12F1L", "marca": "LUBRAX" },
+        { "id": "10000072", "produto": "LUBRAX NAUTICA DIESEL - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000332", "produto": "LUBRAX NAUTICA GASOLINA 2T - CXC40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000412", "produto": "LUBRAX NAUTICA TECNO 25W40 - CXC 24F1L", "marca": "LUBRAX" },
+        { "id": "10000730", "produto": "LUBRAX NEO SC 2 - BL 20 KG", "marca": "LUBRAX" },
+        { "id": "10000868", "produto": "VBO SN 150 - TB 200 L", "marca": "VBO" },
+        { "id": "10000864", "produto": "VBO SN 60 - TB 200 L", "marca": "VBO" },
+        { "id": "10000727", "produto": "LUBRAX POLYTEC 2 - BL 10 KG", "marca": "LUBRAX" },
+        { "id": "10000809", "produto": "LUBRAX RAIL 13 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000808", "produto": "LUBRAX RAIL MT 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000811", "produto": "LUBRAX RAIL MV 120  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000277", "produto": "LUBRAX SUPERA FLEX SN 508.88 5W40-C12F1L", "marca": "LUBRAX" },
+        { "id": "10000254", "produto": "LUBRAX SUPERA FLEX SN 508.88 5W40-TB200L", "marca": "LUBRAX" },
+        { "id": "10000069", "produto": "LUBRAX SUPERA FLEX SP 509 0W20-CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000587", "produto": "LUBRAX SUPERA FLEX SN 507 5W30-CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000022", "produto": "LUBRAX SUPERA PREMIUM 0W20 - CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000007", "produto": "LUBRAX SUPERA PREMIUM 5W20 - CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000071", "produto": "LUBRAX SUPERA PREMIUM 5W30 - CXC12F1L", "marca": "LUBRAX" },
+        { "id": "10000011", "produto": "LUBRAX TECNO 10W30 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000145", "produto": "LUBRAX TECNO 10W40 - CX24F1L", "marca": "LUBRAX" },
+        { "id": "10000434", "produto": "LUBRAX TECNO 10W40 - CX40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000740", "produto": "LUBRAX TECNO 10W40 - CX6F3L", "marca": "LUBRAX" },
+        { "id": "10000741", "produto": "LUBRAX TECNO 10W40 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000410", "produto": "LUBRAX TECNO 15W40 - CX24F1L", "marca": "LUBRAX" },
+        { "id": "10000409", "produto": "LUBRAX TECNO 15W40 - CX40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000408", "produto": "LUBRAX TECNO 15W40 - CX6F3L", "marca": "LUBRAX" },
+        { "id": "10000729", "produto": "LUBRAX TECNO 15W40 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000374", "produto": "LUBRAX TOP TURBO - BB20L", "marca": "LUBRAX" },
+        { "id": "10000673", "produto": "LUBRAX TOP TURBO - CTR 1000 L", "marca": "LUBRAX" },
+        { "id": "10000373", "produto": "LUBRAX TOP TURBO - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000734", "produto": "LUBRAX TOP TURBO - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000672", "produto": "LUBRAX TOP TURBO - TB200L", "marca": "LUBRAX" },
+        { "id": "10000586", "produto": "LUBRAX TOP TURBO AVANTE - BB20L", "marca": "LUBRAX" },
+        { "id": "10000584", "produto": "LUBRAX TOP TURBO AVANTE - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000583", "produto": "LUBRAX TOP TURBO AVANTE - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000585", "produto": "LUBRAX TOP TURBO AVANTE - TB200L", "marca": "LUBRAX" },
+        { "id": "10000003", "produto": "LUBRAX TOP TURBO AVANTE ECO 5W30 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000047", "produto": "LUBRAX TOP TURBO ESSENCIAL 15W40-BB20L", "marca": "LUBRAX" },
+        { "id": "10000048", "produto": "LUBRAX TOP TURBO ESSENCIAL 15W40-CT1000L", "marca": "LUBRAX" },
+        { "id": "10000043", "produto": "LUBRAX TOP TURBO ESSENCIAL 15W40-CX24F1L", "marca": "LUBRAX" },
+        { "id": "10000038", "produto": "LUBRAX TOP TURBO ESSENCIAL 15W40-CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000044", "produto": "LUBRAX TOP TURBO ESSENCIAL 15W40-TB200L", "marca": "LUBRAX" },
+        { "id": "10000037", "produto": "LUBRAX TOP TURBO PRO 10W30 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000035", "produto": "LUBRAX TOP TURBO PRO 10W30 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000036", "produto": "LUBRAX TOP TURBO PRO 10W30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000041", "produto": "LUBRAX TOP TURBO PRO S 10W40 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000042", "produto": "LUBRAX TOP TURBO PRO S 10W40 - CTR1000L", "marca": "LUBRAX" },
+        { "id": "10000040", "produto": "LUBRAX TOP TURBO PRO S 10W40 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000046", "produto": "LUBRAX TOP TURBO PRO S 10W40 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000577", "produto": "LUBRAX TOP TURBO PRO S 10W40 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000049", "produto": "LUBRAX TOP TURBO PRO 15W40 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000039", "produto": "LUBRAX TOP TURBO PRO 15W40 - CTR1000L", "marca": "LUBRAX" },
+        { "id": "10000575", "produto": "LUBRAX TOP TURBO PRO 15W40 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000576", "produto": "LUBRAX TOP TURBO PRO 15W40 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000541", "produto": "LUBRAX TRM 235.12 - BD 20 L", "marca": "LUBRAX" },
+        { "id": "10000540", "produto": "LUBRAX TRM 235.12 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000905", "produto": "LUBRAX TRM 4 90 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000904", "produto": "LUBRAX TRM 4 90 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000906", "produto": "LUBRAX TRM 4 90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000910", "produto": "LUBRAX TRM 5 140 - BL20L", "marca": "LUBRAX" },
+        { "id": "10000348", "produto": "LUBRAX TRM 5 140 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000911", "produto": "LUBRAX TRM 5 140 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000908", "produto": "LUBRAX TRM 5 90 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000345", "produto": "LUBRAX TRM 5 90 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000346", "produto": "LUBRAX TRM 5 90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000748", "produto": "LUBRAX TRM 5 HD 30 - BD", "marca": "LUBRAX" },
+        { "id": "10000747", "produto": "LUBRAX TRM 5 HD 40 - BD 20 L", "marca": "LUBRAX" },
+        { "id": "10000506", "produto": "LUBRAX TRM 5 HD 40 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000530", "produto": "LUBRAX TRM 5 PLUS 80W90 - BD 20 L", "marca": "LUBRAX" },
+        { "id": "10000230", "produto": "LUBRAX TRM 5 PLUS 80W90 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000680", "produto": "LUBRAX TURBINA EP 100 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000676", "produto": "LUBRAX TURBINA EP 32 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000678", "produto": "LUBRAX TURBINA EP 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000267", "produto": "LUBRAX TURBINA EP 50 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000679", "produto": "LUBRAX TURBINA EP 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000686", "produto": "LUBRAX TURBINA POE - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000687", "produto": "LUBRAX TURBINA POE - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000553", "produto": "LUBRAX TURBINA X 10 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000564", "produto": "LUBRAX TURBINA X 100 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000552", "produto": "LUBRAX TURBINA X 100 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000555", "produto": "LUBRAX TURBINA X 150 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000556", "produto": "LUBRAX TURBINA X 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000551", "produto": "LUBRAX TURBINA X 200 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000554", "produto": "LUBRAX TURBINA X 22 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000557", "produto": "LUBRAX TURBINA X 220 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000260", "produto": "LUBRAX TURBINA X 32 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000559", "produto": "LUBRAX TURBINA X 32 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000261", "produto": "LUBRAX TURBINA X 320 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000560", "produto": "LUBRAX TURBINA X 46 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000561", "produto": "LUBRAX TURBINA X 46 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000262", "produto": "LUBRAX TURBINA X 460 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000562", "produto": "LUBRAX TURBINA X 68 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000563", "produto": "LUBRAX TURBINA X 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000566", "produto": "LUBRAX TURBINA X 86 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000778", "produto": "LUBRAX TURBO DD - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000932", "produto": "LUBRAX TURBO DD - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000527", "produto": "LUBRAX TURBO ME 30 - BL20L", "marca": "LUBRAX" },
+        { "id": "10000525", "produto": "LUBRAX TURBO ME 30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000524", "produto": "LUBRAX TURBO ME 40 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000256", "produto": "LUBRAX TURBO ME 40 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000542", "produto": "LUBRAX TURBO ME 40 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000526", "produto": "LUBRAX TURBO ME 50 - BL20L", "marca": "LUBRAX" },
+        { "id": "10000523", "produto": "LUBRAX TURBO ME 50 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000407", "produto": "LUBRAX TURBO VIGOROS 20W50 - BB 20L", "marca": "LUBRAX" },
+        { "id": "10000427", "produto": "LUBRAX TURBO VIGOROS 20W50 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000522", "produto": "LUBRAX TURBO VIGOROS 20W50 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000030", "produto": "LUBRAX TECNO SL 15W40 - CX40F1/2L", "marca": "LUBRAX" },
+        { "id": "10000029", "produto": "LUBRAX TECNO SL 15W40 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000574", "produto": "LUBRAX TECNO SL 15W40 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000573", "produto": "LUBRAX TECNO SL 15W40 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000436", "produto": "LUBRAX UNITRACTOR 10W30 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000067", "produto": "LUBRAX UNITRACTOR 10W30 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000590", "produto": "LUBRAX UNITRACTOR 10W30 - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000580", "produto": "LUBRAX UNITRACTOR 20W-30 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000065", "produto": "LUBRAX UNITRACTOR  20W-30 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000588", "produto": "LUBRAX UNITRACTOR ESSENC 80W(10W30)BB20L", "marca": "LUBRAX" },
+        { "id": "10000074", "produto": "LUBRAX UNITRACTOR ESSEN 80W(10W30)CX6F3L", "marca": "LUBRAX" },
+        { "id": "10000066", "produto": "LUBRAX UNITRACTOR ESSENC 80W(10W30)TB200", "marca": "LUBRAX" },
+        { "id": "10000776", "produto": "LUBRAX UNITRACTOR PREMIUM 10W30 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000773", "produto": "LUBRAX UNITRACTOR PREMIUM 10W30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000589", "produto": "LUBRAX UNITRACTOR PREMIUM 10W30 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000150", "produto": "LUBRAX USIPRO 12000 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000216", "produto": "LUBRAX USIPRO 17000 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000152", "produto": "LUBRAX USIPRO 25000 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000423", "produto": "LUBRAX USIPRO 4000 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000226", "produto": "LUBRAX USIPRO 8000 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000855", "produto": "LUBRAX UTILE CIV 1000 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000327", "produto": "LUBRAX UTILE CIV 1000 GD - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000856", "produto": "LUBRAX UTILE CIV 1500 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000325", "produto": "LUBRAX UTILE CIV 285 GD - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000853", "produto": "LUBRAX UTILE CIV 460 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000858", "produto": "LUBRAX UTILE CIV 460 GD -  BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000859", "produto": "LUBRAX UTILE CIV 460 GD - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000854", "produto": "LUBRAX UTILE CIV 680  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000860", "produto": "LUBRAX UTILE CIV 680 GD  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000693", "produto": "LUBRAX UTILE  CM 680 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000857", "produto": "LUBRAX UTILE DE 22  - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000812", "produto": "LUBRAX UTILE DM 460 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000510", "produto": "LUBRAX UTILE FPX 100 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000511", "produto": "LUBRAX UTILE FPX 100 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000512", "produto": "LUBRAX UTILE FPX 150 - BL 20L", "marca": "LUBRAX" },
+        { "id": "10000513", "produto": "LUBRAX UTILE FPX 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000514", "produto": "LUBRAX UTILE FPX 220- BL 20L", "marca": "LUBRAX" },
+        { "id": "10000515", "produto": "LUBRAX UTILE FPX 220- TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000516", "produto": "LUBRAX UTILE FPX 320- TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000509", "produto": "LUBRAX UTILE FPX 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000828", "produto": "LUBRAX UTILE OT 100 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000823", "produto": "LUBRAX UTILE OT 32  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000825", "produto": "LUBRAX UTILE OT 46  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000826", "produto": "LUBRAX UTILE OT 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000832", "produto": "LUBRAX UTILE PA 15  - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000834", "produto": "LUBRAX UTILE PE  - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000833", "produto": "LUBRAX UTILE PE - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000947", "produto": "LUBRAX UTILE TM 12 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000305", "produto": "LUBRAX UTILE TX 220 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000014", "produto": "LUBRAX VALORA FLEX 502 SN 5W40-CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000569", "produto": "LUBRAX VALORA FLEX 502 SN 5W40-TB200L", "marca": "LUBRAX" },
+        { "id": "10000015", "produto": "LUBRAX VALORA OFFROAD - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000010", "produto": "LUBRAX VALORA OFFROAD - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000023", "produto": "LUBRAX VALORA OFFROAD - TB200L", "marca": "LUBRAX" },
+        { "id": "10000537", "produto": "LUBRAX VALORA SN PLUS 0W20 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000544", "produto": "LUBRAX VALORA SN PLUS 0W20 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000532", "produto": "LUBRAX VALORA SN PLUS 5W30 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000533", "produto": "LUBRAX VALORA SN PLUS 5W30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000723", "produto": "Lubrax Lithplus HV 2 - TB 170 KG", "marca": "Lubrax" },
+        { "id": "10000782", "produto": "MARBRAX CAD 308 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000704", "produto": "MARBRAX CCD 310 - BL 20 L", "marca": "MARBRAX" },
+        { "id": "10000784", "produto": "MARBRAX CCD 310 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000742", "produto": "MARBRAX CCD 315 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000468", "produto": "MARBRAX CCD 320 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000471", "produto": "MARBRAX CCD 330 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000705", "produto": "MARBRAX CCD 410 - BL 20 L", "marca": "MARBRAX" },
+        { "id": "10000785", "produto": "MARBRAX CCD 410 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000743", "produto": "MARBRAX CCD 415 - BL 20 L", "marca": "MARBRAX" },
+        { "id": "10000744", "produto": "MARBRAX CCD 415 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000469", "produto": "MARBRAX CCD 420 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000472", "produto": "MARBRAX CCD 430 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000473", "produto": "MARBRAX CCD 440 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000496", "produto": "MARBRAX CID 5100 - TB 200L", "marca": "MARBRAX" },
+        { "id": "10000565", "produto": "MARBRAX CID 54 AP - TB200L", "marca": "MARBRAX" },
+        { "id": "10000950", "produto": "MARBRAX CID 57 - TB 200 L", "marca": "MARBRAX" },
+        { "id": "10000591", "produto": "LUBRAX VALORA SP 5W30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000766", "produto": "LUBRAX ATF SP 3 [CD120050] - BL20L", "marca": "LUBRAX" },
+        { "id": "10000769", "produto": "LUBRAX CVTF J4 [CD120085] - BL20L", "marca": "LUBRAX" },
+        { "id": "10000767", "produto": "LUBRAX GOLD MT 75W85 [CD120075]-BL20L", "marca": "LUBRAX" },
+        { "id": "10000779", "produto": "LUBRAX ATF J3PA [CD120084]- BL20L", "marca": "LUBRAX" },
+        { "id": "10000251", "produto": "LUBRAX ADVENTO 4X4 PLUS - TB200L", "marca": "LUBRAX" },
+        { "id": "10000548", "produto": "LUBRAX ADVENTO 4X4 PLUS - CXC6F3L", "marca": "LUBRAX" },
+        { "id": "10000167", "produto": "LUBRAX ATF SP 3 [CD120062] - TB200L", "marca": "LUBRAX" },
+        { "id": "10000077", "produto": "LUBRAX SUPERA FLEX SP 509 0W20-TB200L", "marca": "LUBRAX" },
+        { "id": "10000079", "produto": "LUBRAX SUPERA FLEX SN 507 5W30-TB200L", "marca": "LUBRAX" },
+        { "id": "10000002", "produto": "LUBRAX TOP TURBO AVANTE ECO 5W30 -TB200L", "marca": "LUBRAX" },
+        { "id": "10000017", "produto": "LUBRAX SUPERA PREMIUM 0W20 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000759", "produto": "LUBRAX FLUIDO P/ RADIADORES HD2-CTR1000L", "marca": "LUBRAX" },
+        { "id": "10000578", "produto": "ÓLEO ENGRE HYUNDAI GL-5 85W140 - BL 20L", "marca": "ÓLEO" },
+        { "id": "10000579", "produto": "ÓLEO HIDR HYUNDAI LONG LIFE 68 - BL 20L", "marca": "ÓLEO" },
+        { "id": "10000012", "produto": "LUBRAX SUPERA PREMIUM C2 0W-30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000568", "produto": "LUBRAX SUPERA PREMIUM 5W30 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000437", "produto": "LUBRAX UNITRACTOR 10W30 - CTR1000L", "marca": "LUBRAX" },
+        { "id": "10000075", "produto": "LUBRAX TOP TURBO AVANTE ECO FE 5W20-BB20", "marca": "LUBRAX" },
+        { "id": "10000598", "produto": "LUBRAX HIDRAULICO 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000900", "produto": "LUBRAX TRM 4 80W - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000343", "produto": "LUBRAX TRM 4 80W - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000901", "produto": "LUBRAX TRM 4 80W - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000592", "produto": "LUBRAX TRM 4 ESSENCIAL 80W - BB20L", "marca": "LUBRAX" },
+        { "id": "10000593", "produto": "LUBRAX TRM 4 ESSENCIAL 80W - TB200L", "marca": "LUBRAX" },
+        { "id": "10000594", "produto": "LUBRAX TRM 4 ESSENCIAL 90 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000595", "produto": "LUBRAX TRM 4 ESSENCIAL 90 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000596", "produto": "LUBRAX TRM 4 ESSENCIAL 140 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000597", "produto": "LUBRAX TRM 4 ESSENCIAL 140 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000451", "produto": "LUBRAX TRM 5 85W140 - BL 20 L", "marca": "LUBRAX" },
+        { "id": "10000907", "produto": "LUBRAX TRM 5 85W140 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000080", "produto": "LUBRAX TRM 5 PLUS 80W90 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000084", "produto": "LUBRAX VALORA SP 5W-40 - CXC24F1L", "marca": "LUBRAX" },
+        { "id": "10000086", "produto": "LUBRAX VALORA SP 5W-40 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000082", "produto": "LUBRAX VALORA SP 0W-20 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000581", "produto": "LUBRAX TOP TURBO PRO 10W30 - CTR1000L", "marca": "LUBRAX" },
+        { "id": "10000097", "produto": "LUBRAX VALORA SQ 5W30 - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000609", "produto": "LUBRAX TOP AUTO 5W30 SQ HIBRID SINT-12x1", "marca": "LUBRAX" },
+        { "id": "10000599", "produto": "LUBRAX TOP AUTO HIBRIDO SQ 0W20 - 12x1L", "marca": "LUBRAX" },
+        { "id": "10000054", "produto": "LUBRAX GEAR MP 68 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000163", "produto": "LUBRAX GEAR MP 100 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000051", "produto": "LUBRAX GEAR MP 150 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000055", "produto": "LUBRAX GEAR MP 680 - TB200L", "marca": "LUBRAX" },
+        { "id": "10000091", "produto": "LUBRAX TOP AUTO 5W30 SQ DX1 SINT-12x1L", "marca": "LUBRAX" },
+        { "id": "10000606", "produto": "LUBRAX TOP AUTO 0W20 SQ DX1 SINT - 12x1L", "marca": "LUBRAX" },
+        { "id": "10000603", "produto": "LUBRAX TOP AUTO 5W40 508.88 SINT - 12x1L", "marca": "LUBRAX" },
+        { "id": "10000605", "produto": "LUBRAX TOP AUTO 5W20 SQ SINT - 12X1L", "marca": "LUBRAX" },
+        { "id": "10000093", "produto": "LUBRAX TOP AUTO 0W30 C2 PSA SINT - 12X1L", "marca": "LUBRAX" },
+        { "id": "10000604", "produto": "LUBRAX TOP AUTO 0W20 508.00 SINT - 12X1L", "marca": "LUBRAX" },
+        { "id": "10000954", "produto": "LUBRAX TOP AUTO 5W30 C2,C3 SINT-24x1L", "marca": "LUBRAX" },
+        { "id": "10000124", "produto": "LUBRAX TOP AUTO 5W-40 SQ SINT - 24X1L", "marca": "LUBRAX" },
+        { "id": "10000602", "produto": "LUBRAX TOP AUTO 5W30 SQ SINT - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000608", "produto": "LUBRAX TOP AUTO 5W40 502/505 SINT-24x1L", "marca": "LUBRAX" },
+        { "id": "10000955", "produto": "LUBRAX TOP AUTO 0W20 SQ SINT -24x1L", "marca": "LUBRAX" },
+        { "id": "10000112", "produto": "LUBRAX TOP AUTO 15W40 SL SEMI - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000615", "produto": "LUBRAX TOP AUTO 10W30 SN SEMI - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000957", "produto": "LUBRAX TOP AUTO 10W40 SN SEMI - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000110", "produto": "LUBRAX TOP AUTO 15W40 SN SEMI - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000611", "produto": "LUBRAX TOP AUTO 20W50 SL- 24x1L", "marca": "LUBRAX" },
+        { "id": "10000610", "produto": "LUBRAX TOP AUTO 25W50 SL- 24x1L", "marca": "LUBRAX" },
+        { "id": "10000601", "produto": "LUBRAX TOP AUTO 5W30 507.00 SINT - 12X1L", "marca": "LUBRAX" },
+        { "id": "10000600", "produto": "LUBRAX TOP TURBO 15W40 CH-4 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000607", "produto": "LUBRAX TOP TURBO 15W40 CI4 228.3 70k-20L", "marca": "LUBRAX" },
+        { "id": "10000095", "produto": "LUBRAX TOP TURBO 15W40 CI-4 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000098", "produto": "LUBRAX ATF DX6- 12x1L", "marca": "LUBRAX" },
+        { "id": "10000101", "produto": "LUBRAX ATF DX3 - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000102", "produto": "LUBRAX TRM GL-5 140 - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000612", "produto": "LUBRAX TRM GL-5 80W-90 - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000613", "produto": "LUBRAX TRM GL-5 85W-140 - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000104", "produto": "LUBRAX TRM GL-5 90 - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000956", "produto": "LUBRAX TOP MOTO 20W50 MA - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000614", "produto": "LUBRAX TOP MOTO 10W30 MA2 SEMI- 24x1L", "marca": "LUBRAX" },
+        { "id": "10000107", "produto": "LUBRAX TOP MOTO 10W40 MA2 SEMI- 12x1L", "marca": "LUBRAX" },
+        { "id": "10000108", "produto": "LUBRAX TRM TDL 75W-90- 24x1L", "marca": "LUBRAX" },
+        { "id": "10000114", "produto": "LUBRAX TOP TURBO 10W30 CK4 228.31 SS-20L", "marca": "LUBRAX" },
+        { "id": "10000116", "produto": "LUBRAX TOP TURBO 15W40 CK4 228.31 SS-20L", "marca": "LUBRAX" },
+        { "id": "10000118", "produto": "LUBRAX TOP TURBO 10W40 CI-4 SINT-BB20L", "marca": "LUBRAX" },
+        { "id": "10000120", "produto": "LUBRAX TRM GL-4 80W Z - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000616", "produto": "LUBRAX TRM GL-5 140 Z - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000617", "produto": "LUBRAX TRM GL-5 90 Z - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000618", "produto": "LUBRAX TURBO ME 40 - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000619", "produto": "LUBRAX TOP TURBO 20W50 CH-4 - BB20L", "marca": "LUBRAX" },
+        { "id": "10000620", "produto": "LUBRAX TOP TURBO 15W40 CH-4 -24x1L", "marca": "LUBRAX" },
+        { "id": "10000621", "produto": "LUBRAX TOP TURBO 15W40 CI4 228.3 70k-1L", "marca": "LUBRAX" },
+        { "id": "10000122", "produto": "LUBRAX TOP TURBO 15W40 CI-4 - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000622", "produto": "LUBRAX TOP TURBO 10W40 CI-4 SINT - 24x1L", "marca": "LUBRAX" },
+        { "id": "10000126", "produto": "LUBRAX TOP AUTO 15W40 SL SEMI - 40X1/2L", "marca": "LUBRAX" },
+        { "id": "10000625", "produto": "LUBRAX TOP AUTO 10W40 SN SEMI - 40X1/2L", "marca": "LUBRAX" },
+        { "id": "10000127", "produto": "LUBRAX TOP AUTO 15W40 SN SEMI -  40X1/2L", "marca": "LUBRAX" },
+        { "id": "10000626", "produto": "Lubrax ATF DX3 Mineral  -40X1/2L", "marca": "Lubrax" },
+        { "id": "10000627", "produto": "LUBRAX NAUTICO 2T TC-W3 MINERAL- 40X1/2L", "marca": "LUBRAX" },
+        { "id": "10000132", "produto": "LUBRAX 2T TC - 40X1/2L", "marca": "LUBRAX" },
+        { "id": "10000628", "produto": "Lubrax TopAuto Mineral 20W50 SL -40X1/2L", "marca": "Lubrax" },
+        { "id": "10000133", "produto": "Lubrax ATF TA Mineral  -40X1/2L", "marca": "Lubrax" },
+        { "id": "10000629", "produto": "LUBRAX TRM GL-4 80W - 24X1L", "marca": "LUBRAX" },
+        { "id": "10000134", "produto": "LUBRAX ATF CVT - 12x1L", "marca": "LUBRAX" },
+        { "id": "10000247", "produto": "LUBRAX COMPSOR RF PRO 68 - TB 200 L", "marca": "LUBRAX" },
+        { "id": "10000142", "produto": "LUBRAX TOPTURBO 15W40 CI4 228.3 70K-6X4L", "marca": "LUBRAX" },
+        { "id": "10000136", "produto": "LUBRAX TOP AUTO 10W-40 SN SEMI - 6x4L", "marca": "LUBRAX" },
+        { "id": "10000138", "produto": "LUBRAX TOP AUTO 5W-30 C2,C3 SINT - 6x4L", "marca": "LUBRAX" },
+        { "id": "10000141", "produto": "LUBRAX TOP TURBO 15W-40 CI-4 - 6x4L", "marca": "LUBRAX" },
+        { "id": "10000137", "produto": "LUBRAX TOP AUTO 15W-40 SL SEMI - 6x4L", "marca": "LUBRAX" },
+        { "id": "10000140", "produto": "LUBRAX TOP TURBO 15W-40 CH-4 - 6x4L", "marca": "LUBRAX" },
+        { "id": "10000139", "produto": "LUBRAX TOP TURBO 10W-40 CI-4 SINT- 6x4L", "marca": "LUBRAX" },
+        { "id": "10000130", "produto": "LUBRAX TOP MOTO 10W-30 MA2  - SUP12X1L", "marca": "LUBRAX" },
+        { "id": "10000129", "produto": "LUBRAX TOP MOTO 20W-50 MA - SUP12X1L", "marca": "LUBRAX" },
+        { "id": "10000131", "produto": "LUBRAX TOP AUTO 20W-50 SL - SUP12X1L", "marca": "LUBRAX" },
+        { "id": "10000128", "produto": "LUBRAX TOP AUTO SEMI 15W-40 SL -SUP12x1L", "marca": "LUBRAX" },
+        { "id": "10000623", "produto": "LUBRAX TOP AGRO UTTO 10W-30Z 4000h-BB20L", "marca": "LUBRAX" },
+      ];
+
+      // ---------- Estado ----------
+      let PRODUTOS = [];        // dados originais
+      let INDEX = [];           // { id, produto, marca, chave } -- chave normalizada
+      const MAX_RESULTADOS = 50;
+      const MAX_HISTORICO = 8;
+      const MAX_FAVORITOS = 8;
+
+      // ---------- Elementos ----------
+      const $campo    = document.getElementById("campoPesquisa");
+      const $limpar   = document.getElementById("btnLimpar");
+      const $voz      = document.getElementById("btnVoz");
+      const $lista    = document.getElementById("listaResultados");
+      const $status   = document.getElementById("statusInfo");
+      const $titulo   = document.getElementById("tituloSecao");
+      const $hist     = document.getElementById("historico");
+      const $toast    = document.getElementById("toast");
+
+      // ---------- Utilidades ----------
+
+      /** Normaliza texto: minúsculo, sem acento, sem pontuação, sem espaços duplos. */
+      function normalizar(txt) {
+        if (!txt) return "";
+        return String(txt)
+          .toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")   // remove acentos
+          .replace(/ç/g, "c")
+          .replace(/[^a-z0-9 ]+/g, " ")                       // pontuação, hífen, etc.
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      /** Distância de Levenshtein (para correspondência aproximada). */
+      function levenshtein(a, b) {
+        if (a === b) return 0;
+        if (!a.length) return b.length;
+        if (!b.length) return a.length;
+        const v0 = new Array(b.length + 1);
+        const v1 = new Array(b.length + 1);
+        for (let i = 0; i <= b.length; i++) v0[i] = i;
+        for (let i = 0; i < a.length; i++) {
+          v1[0] = i + 1;
+          for (let j = 0; j < b.length; j++) {
+            const cost = a[i] === b[j] ? 0 : 1;
+            v1[j + 1] = Math.min(v1[j] + 1, v0[j + 1] + 1, v0[j] + cost);
+          }
+          for (let j = 0; j <= b.length; j++) v0[j] = v1[j];
+        }
+        return v1[b.length];
+      }
+
+      /** Mostra um toast na tela. */
+      let toastTimer = null;
+      function toast(msg) {
+        $toast.textContent = msg;
+        $toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $toast.classList.remove("show"), 1800);
+      }
+
+      // ---------- LocalStorage: favoritos + histórico ----------
+
+      const LS_FAV  = "sap_favoritos_v1";
+      const LS_HIST = "sap_historico_v1";
+
+      function lerJSON(chave, fallback) {
+        try { return JSON.parse(localStorage.getItem(chave)) || fallback; }
+        catch { return fallback; }
+      }
+      function salvarJSON(chave, val) {
+        try { localStorage.setItem(chave, JSON.stringify(val)); } catch {}
+      }
+
+      function registrarFavorito(id) {
+        const favs = lerJSON(LS_FAV, {});
+        favs[id] = (favs[id] || 0) + 1;
+        salvarJSON(LS_FAV, favs);
+      }
+
+      function registrarHistorico(termo) {
+        termo = termo.trim();
+        if (!termo) return;
+        let hist = lerJSON(LS_HIST, []);
+        hist = [termo, ...hist.filter((t) => t !== termo)].slice(0, MAX_HISTORICO);
+        salvarJSON(LS_HIST, hist);
+        renderHistorico();
+      }
+
+      // ---------- Carregamento dos dados ----------
+
+      function carregarProdutos() {
+        try {
+          PRODUTOS = PRODUTOS_EMBUTIDOS;
+        } catch (e) {
+          console.error(e);
+          $status.textContent = "Erro ao carregar produtos.";
+          return;
+        }
+
+        // Indexação: monta a chave normalizada uma única vez.
+        INDEX = PRODUTOS.map((p) => ({
+          id: String(p.id || ""),
+          produto: p.produto || "",
+          marca: p.marca || "",
+          chave: normalizar(`${p.id} ${p.produto} ${p.marca} ${p.codigo || ""}`),
+        }));
+
+        $status.textContent = "";
+        renderFavoritos();
+        $campo.focus();
+      }
+
+      // ---------- Busca ----------
+
+      /** Retorna resultados para um termo já normalizado. */
+      function buscar(termoNorm) {
+        if (!termoNorm) return [];
+        const partes = termoNorm.split(" ").filter(Boolean);
+
+        const exatos = [];
+        for (let i = 0; i < INDEX.length; i++) {
+          const item = INDEX[i];
+          let ok = true;
+          for (let j = 0; j < partes.length; j++) {
+            if (item.chave.indexOf(partes[j]) === -1) { ok = false; break; }
+          }
+          if (ok) {
+            exatos.push(item);
+            if (exatos.length >= MAX_RESULTADOS) break;
+          }
+        }
+
+        if (exatos.length > 0) return exatos;
+
+        // Correspondência aproximada (só se não houve exato) — limita custo.
+        const aprox = [];
+        const alvo = partes[0];
+        if (alvo && alvo.length >= 3) {
+          const tol = alvo.length <= 5 ? 1 : 2;
+          for (let i = 0; i < INDEX.length; i++) {
+            const chave = INDEX[i].chave;
+            // percorre "janelas" do tamanho do alvo
+            let melhor = Infinity;
+            for (const palavra of chave.split(" ")) {
+              if (Math.abs(palavra.length - alvo.length) > tol) continue;
+              const d = levenshtein(palavra, alvo);
+              if (d < melhor) melhor = d;
+              if (melhor === 0) break;
+            }
+            if (melhor <= tol) {
+              aprox.push(INDEX[i]);
+              if (aprox.length >= MAX_RESULTADOS) break;
+            }
+          }
+        }
+        return aprox;
+      }
+
+      // ---------- Renderização ----------
+
+      function criarCard(item, favorito) {
+        const li = document.createElement("li");
+        li.className = "card" + (favorito ? " favorito" : "");
+        li.innerHTML =
+          `<div class="marca">${escapar(item.marca || "")}</div>` +
+          `<div class="nome">${escapar(item.produto)}</div>` +
+          `<div class="id">${escapar(item.id)}</div>` +
+          `<button class="btn-copiar" type="button">COPIAR ID SAP</button>`;
+        li.querySelector(".btn-copiar").addEventListener("click", () => {
+          copiar(item.id);
+          registrarFavorito(item.id);
+        });
+        return li;
+      }
+
+      function escapar(s) {
+        return String(s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function renderLista(itens, titulo) {
+        $titulo.textContent = titulo || "";
+        $lista.textContent = "";
+        if (!itens.length) {
+          $status.textContent = "Nenhum produto encontrado.";
+          return;
+        }
+        $status.textContent = `${itens.length} resultado${itens.length > 1 ? "s" : ""}`;
+        const frag = document.createDocumentFragment();
+        for (const item of itens) frag.appendChild(criarCard(item, false));
+        $lista.appendChild(frag);
+      }
+
+      function renderFavoritos() {
+        const favs = lerJSON(LS_FAV, {});
+        const ids = Object.keys(favs).sort((a, b) => favs[b] - favs[a]).slice(0, MAX_FAVORITOS);
+        if (!ids.length) {
+          $titulo.textContent = "";
+          $lista.textContent = "";
+          $status.textContent = PRODUTOS.length ? "Digite para pesquisar." : "";
+          return;
+        }
+        const itens = ids
+          .map((id) => INDEX.find((p) => p.id === id))
+          .filter(Boolean);
+        $titulo.textContent = "★ Favoritos";
+        $lista.textContent = "";
+        $status.textContent = "";
+        const frag = document.createDocumentFragment();
+        for (const item of itens) frag.appendChild(criarCard(item, true));
+        $lista.appendChild(frag);
+      }
+
+      function renderHistorico() {
+        const hist = lerJSON(LS_HIST, []);
+        $hist.textContent = "";
+        if (!hist.length) return;
+        const frag = document.createDocumentFragment();
+        for (const termo of hist) {
+          const b = document.createElement("button");
+          b.className = "chip";
+          b.type = "button";
+          b.textContent = termo;
+          b.addEventListener("click", () => {
+            $campo.value = termo;
+            onDigitar(true);
+          });
+          frag.appendChild(b);
+        }
+        $hist.appendChild(frag);
+      }
+
+      // ---------- Copiar ----------
+
+      function copiar(texto) {
+        const ok = () => toast("ID SAP copiado.");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(ok, () => fallbackCopiar(texto, ok));
+        } else {
+          fallbackCopiar(texto, ok);
+        }
+      }
+      function fallbackCopiar(texto, cb) {
+        const t = document.createElement("textarea");
+        t.value = texto;
+        t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand("copy"); cb && cb(); } catch {}
+        document.body.removeChild(t);
+      }
+
+      // ---------- Eventos ----------
+
+      let debounceTimer = null;
+      let ultimoTermo = "";
+
+      function onDigitar(imediato) {
+        clearTimeout(debounceTimer);
+        const exec = () => {
+          const bruto = $campo.value;
+          const norm = normalizar(bruto);
+          if (norm === ultimoTermo && !imediato) return;
+          ultimoTermo = norm;
+
+          if (!norm) {
+            renderFavoritos();
+            return;
+          }
+          const res = buscar(norm);
+          renderLista(res, `Resultados para "${bruto.trim()}"`);
+          if (imediato && res.length) registrarHistorico(bruto.trim());
+        };
+        if (imediato) exec();
+        else debounceTimer = setTimeout(exec, 80);
+      }
+
+      $campo.addEventListener("input", () => onDigitar(false));
+      $campo.addEventListener("change", () => {
+        if ($campo.value.trim()) registrarHistorico($campo.value.trim());
+      });
+
+      $limpar.addEventListener("click", () => {
+        $campo.value = "";
+        ultimoTermo = "";
+        renderFavoritos();
+        $campo.focus();
+      });
+
+      // ---------- Reconhecimento de voz ----------
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recog = null;
+      if (SR) {
+        recog = new SR();
+        recog.lang = "pt-BR";
+        recog.continuous = false;
+        recog.interimResults = false;
+        recog.onresult = (e) => {
+          const texto = e.results[0][0].transcript;
+          $campo.value = texto;
+          onDigitar(true);
+        };
+        recog.onend = () => $voz.classList.remove("ativo");
+        recog.onerror = () => $voz.classList.remove("ativo");
+      } else {
+        $voz.disabled = true;
+        $voz.style.opacity = "0.4";
+      }
+      $voz.addEventListener("click", () => {
+        if (!recog) { toast("Voz não suportada neste navegador."); return; }
+        try { recog.start(); $voz.classList.add("ativo"); }
+        catch { /* já em execução */ }
+      });
+
+
+      // ---------- Init ----------
+
+      renderHistorico();
+      carregarProdutos();
+
+      // Foco + teclado ao entrar
+      window.addEventListener("load", () => setTimeout(() => $campo.focus(), 100));
+    })();
+  </script>
+  <script>
+    // Registro do Service Worker (PWA)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
